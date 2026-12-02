@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 APP_NAME = "🎙️MediaTranscriber"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 APP_DESCRIPTION = "Application de transcription, traduction et conversion de fichiers audio et vidéo."
 APP_CONTEXTE = "Projet réalisé en 2025 dans le cadre d'un projet\n" "de narration quantifiée."
 

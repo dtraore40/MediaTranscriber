@@ -1,3 +1,8 @@
 .env
-.env.example
+/.venv/
 /ffmpeg-bin/
+/build/
+__pycache__/
+Media Transcriber.spec
+/dist/
+dist/

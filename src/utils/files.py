@@ -5,7 +5,7 @@ import os
 import shutil
 import tempfile
 from pathlib import Path
-
+import sys
 
 def get_temp_dir():
     """
@@ -82,3 +82,9 @@ def get_output_path(input_path, output_dir, extension):
     extension = extension.lstrip(".")
 
     return output_dir / f"{input_path.stem}.{extension}"
+
+
+def resource_path(relative_path: str) -> Path:
+    """Retourne le chemin absolu vers une ressource (dev ou PyInstaller)."""
+    base_path = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent.parent))
+    return base_path / relative_path

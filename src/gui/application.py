@@ -11,6 +11,7 @@ from src.services.transcription import transcribe_audio
 from src.services.audio_converter import convert_audio_format
 from src.services.video_converter import convert_video_to_audio
 from src.config import APP_NAME, APP_VERSION, APP_DESCRIPTION, APP_CONTEXTE
+from src.utils.files import resource_path
 
 class MediaConverterApp(tk.Tk):
     """Fenêtre principale de l'application."""
@@ -19,9 +20,11 @@ class MediaConverterApp(tk.Tk):
         super().__init__()
 
         self.title("Media Transcriber")
-        self.geometry("650x650")
-        self.minsize(600, 600)
-        self.iconbitmap("assets/media_transcriber_logo.ico")
+        self.geometry("550x640+100+20")
+        self.minsize(550, 570)
+        icon_path = resource_path("assets/media_transcriber_logo.ico")
+        if icon_path.exists():
+            self.iconbitmap(str(icon_path))
 
         # ---------------------------------------------------------
         # État de l'application
@@ -1019,6 +1022,9 @@ class MediaConverterApp(tk.Tk):
         about_window.title("À propos de MediaTranscriber")
         about_window.geometry("500x300")
         about_window.resizable(False, False)
+        icon_path = resource_path("assets/media_transcriber_logo.ico")
+        if icon_path.exists():
+            about_window.iconbitmap(str(icon_path))
 
         # Garder la fenêtre au premier plan
         about_window.transient(self)
